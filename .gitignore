@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+*.pyo
 
 data/
 features/
@@ -10,3 +11,5 @@ NLP703_Assessments_and_Rubrics.pdf
 plan.md
 
 E4/best_model.pth
+
+.DS_Store

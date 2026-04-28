@@ -1,0 +1,33 @@
+experiment_name: logmel_xgb
+seed: 42
+
+data:
+  train_protocol: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.train.trn.txt
+  dev_protocol: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt
+  eval_protocol: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.eval.trl.txt
+  train_audio_dir: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_train
+  dev_audio_dir: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_dev
+  eval_audio_dir: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_eval
+  max_samples: 64000
+
+feature:
+  name: logmel
+  sample_rate: 16000
+  n_bins: 60
+  n_fft: 512
+  win_length: 400
+  hop_length: 160
+  normalize: true
+
+train:
+  save_root: ./outputs
+
+xgboost:
+  n_estimators: 300
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  tree_method: hist
+  random_state: 42
+  n_jobs: -1

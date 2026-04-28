@@ -1,0 +1,30 @@
+experiment_name: lfcc_cnn
+seed: 42
+
+data:
+  train_protocol: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.train.trn.txt
+  dev_protocol: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt
+  eval_protocol: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.eval.trl.txt
+  train_audio_dir: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_train
+  dev_audio_dir: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_dev
+  eval_audio_dir: /workspace/Qinrong/data/ASVspoof_2019/LA/ASVspoof2019_LA_eval
+  max_samples: 64000
+
+feature:
+  name: lfcc
+  sample_rate: 16000
+  n_bins: 64
+  n_filters: 64
+  n_fft: 512
+  win_length: 400
+  hop_length: 160
+  normalize: true
+  in_channels: 1
+
+train:
+  batch_size: 32
+  num_workers: 4
+  epochs: 10
+  lr: 0.001
+  weight_decay: 0.00001
+  save_root: ./outputs
